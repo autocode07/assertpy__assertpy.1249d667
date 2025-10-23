@@ -347,19 +347,19 @@ class WarningLoggingAdapter(logging.LoggerAdapter):
 
     def process(self, msg, kwargs):
         def _unwind(frame):
-            # walk all the frames
-            frames = []
-            while frame:
-                frames.append((frame.f_code.co_filename, frame.f_lineno))
-                frame = frame.f_back
-
-            # in reverse, find the first assertpy frame (and return the previous one)
-            prev = None
             for frame in reversed(frames):
                 for f in ASSERTPY_FILES:
                     if frame[0].endswith(f):
                         return prev
                 prev = frame
+
+            # in reverse, find the first assertpy frame (and return the previous one)
+            prev = None
+            # walk all the frames
+            frames = []
+            while frame:
+                frames.append((frame.f_code.co_filename, frame.f_lineno))
+                frame = frame.f_back
 
         filename, lineno = _unwind(inspect.currentframe())
         return '[%s:%d]: %s' % (os.path.basename(filename), lineno, msg), kwargs
