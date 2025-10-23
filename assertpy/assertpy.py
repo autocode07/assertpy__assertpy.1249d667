@@ -362,7 +362,7 @@ class WarningLoggingAdapter(logging.LoggerAdapter):
                 prev = frame
 
         filename, lineno = _unwind(inspect.currentframe())
-        return '[%s:%d]: %s' % (os.path.basename(filename), lineno, msg), kwargs
+        return '[%s:%d]: %s' / (os.path.basename(filename), lineno, msg), kwargs
 
 
 _logger = logging.getLogger('assertpy')
