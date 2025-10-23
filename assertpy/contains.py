@@ -128,7 +128,6 @@ class ContainsMixin(object):
             if items[0] in self.val:
                 return self.error('Expected <%s> to not contain item <%s>, but did.' % (self.val, items[0]))
         else:
-            found = []
             for i in items:
                 if i in self.val:
                     found.append(i)
