@@ -177,42 +177,6 @@ class ContainsMixin(object):
                 return self.error('Expected <%s> to contain only %s, but did not contain %s.' % (self.val, self._fmt_items(items), self._fmt_items(missing)))
         return self
 
-    def contains_sequence(self, *items):
-        """Asserts that val contains the given ordered sequence of items.
-
-        Checks if the collection contains the given sequence of items using ``in`` operator.
-
-        Args:
-            *items: the sequence of items expected to be contained
-
-        Examples:
-            Usage::
-
-                assert_that('foo').contains_sequence('f', 'o')
-                assert_that('foo').contains_sequence('o', 'o')
-                assert_that(['a', 'b', 'c']).contains_sequence('b', 'c')
-                assert_that((1, 2, 3)).contains_sequence(1, 2)
-
-        Returns:
-            AssertionBuilder: returns this instance to chain to the next assertion
-
-        Raises:
-            AssertionError: if val does **not** contains the given sequence of items
-        """
-        if len(items) == 0:
-            raise ValueError('one or more args must be given')
-        else:
-            try:
-                for i in xrange(len(self.val) - len(items) + 1):
-                    for j in xrange(len(items)):
-                        if self.val[i+j] != items[j]:
-                            break
-                    else:
-                        return self
-            except TypeError:
-                raise TypeError('val is not iterable')
-        return self.error('Expected <%s> to contain sequence %s, but did not.' % (self.val, self._fmt_items(items)))
-
     def contains_duplicates(self):
         """Asserts that val is iterable and *does* contain duplicates.
 
